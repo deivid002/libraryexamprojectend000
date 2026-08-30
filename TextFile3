@@ -1,0 +1,79 @@
+{
+    "M001": {
+        "id": "M001",
+        "name": "Ali Veliyev",
+        "phone": "0501234567",
+        "email": "ali@gmail.com",
+        "borrowed_books": []
+    },
+    "M002": {
+        "id": "M002",
+        "name": "Leyla Mammadova",
+        "phone": "0512345678",
+        "email": "leyla@gmail.com",
+        "borrowed_books": []
+    },
+    "M003": {
+        "id": "M003",
+        "name": "Murad Hasanov",
+        "phone": "0553456789",
+        "email": "murad@gmail.com",
+        "borrowed_books": []
+    },
+    "M004": {
+        "id": "M004",
+        "name": "Aysel Aliyeva",
+        "phone": "0704567890",
+        "email": "aysel@gmail.com",
+        "borrowed_books": []
+    },
+    "M005": {
+        "id": "M005",
+        "name": "Elvin Karimov",
+        "phone": "0775678901",
+        "email": "elvin@gmail.com",
+        "borrowed_books": []
+    },
+    "M006": {
+        "id": "M006",
+        "name": "Nigar Hasanli",
+        "phone": "0506789012",
+        "email": "nigar@gmail.com",
+        "borrowed_books": []
+    },
+    "M007": {
+        "id": "M007",
+        "name": "Kamran Abdullayev",
+        "phone": "0517890123",
+        "email": "kamran@gmail.com",
+        "borrowed_books": []
+    },
+    "M008": {
+        "id": "M008",
+        "name": "Sabina Ismayilova",
+        "phone": "0558901234",
+        "email": "sabina@gmail.com",
+        "borrowed_books": []
+    },
+    "M009": {
+        "id": "M009",
+        "name": "Tural Huseynov",
+        "phone": "0709012345",
+        "email": "tural@gmail.com",
+        "borrowed_books": []
+    },
+    "M010": {
+        "id": "M010",
+        "name": "Zahra Aliyeva",
+        "phone": "0770123456",
+        "email": "zahra@gmail.com",
+        "borrowed_books": []
+    },
+    "m011": {
+        "id": "m011",
+        "name": "david",
+        "phone": "0517727434",
+        "email": "david@gmail.com",
+        "borrowed_books": []
+    }
+}
