@@ -1,0 +1,82 @@
+{
+    "B001": {
+        "id": "B001",
+        "title": "The Hobbit",
+        "author": "J.R.R. Tolkien",
+        "year": 1937,
+        "category": "Fantasy",
+        "availability": true
+    },
+    "B002": {
+        "id": "B002",
+        "title": "1984",
+        "author": "George Orwell",
+        "year": 1949,
+        "category": "Dystopian",
+        "availability": true
+    },
+    "B003": {
+        "id": "B003",
+        "title": "The Alchemist",
+        "author": "Paulo Coelho",
+        "year": 1988,
+        "category": "Adventure",
+        "availability": true
+    },
+    "B004": {
+        "id": "B004",
+        "title": "Harry Potter and the Philosopher's Stone",
+        "author": "J.K. Rowling",
+        "year": 1997,
+        "category": "Fantasy",
+        "availability": true
+    },
+    "B005": {
+        "id": "B005",
+        "title": "To Kill a Mockingbird",
+        "author": "Harper Lee",
+        "year": 1960,
+        "category": "Classic",
+        "availability": true
+    },
+    "B006": {
+        "id": "B006",
+        "title": "Pride and Prejudice",
+        "author": "Jane Austen",
+        "year": 1813,
+        "category": "Romance",
+        "availability": true
+    },
+    "B007": {
+        "id": "B007",
+        "title": "The Little Prince",
+        "author": "Antoine de Saint-Exupery",
+        "year": 1943,
+        "category": "Fantasy",
+        "availability": true
+    },
+    "B008": {
+        "id": "B008",
+        "title": "The Great Gatsby",
+        "author": "F. Scott Fitzgerald",
+        "year": 1925,
+        "category": "Classic",
+        "availability": true
+    },
+    "B009": {
+        "id": "B009",
+        "title": "The Catcher in the Rye",
+        "author": "J.D. Salinger",
+        "year": 1951,
+        "category": "Classic",
+        "availability": true
+    },
+    "B010": {
+        "id": "B010",
+        "title": "The Lord of the Rings",
+        "author": "J.R.R. Tolkien",
+        "year": 1954,
+        "category": "Fantasy",
+        "availability": true
+    }
+}
