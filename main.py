@@ -47,16 +47,9 @@ class Library:
                 )
 
         except FileNotFoundError:
-            messagebox.showerror(
-                "Error",
-                "Books file was not found."
-            )
-
+            messagebox.showerror("Error", "Books file was not found.")
         except json.JSONDecodeError:
-            messagebox.showerror(
-                "Error",
-                "Books file contains invalid JSON."
-            )
+            messagebox.showerror("Error", "Books file contains invalid JSON.")
 
     def load_members(self):
         try:
@@ -73,16 +66,9 @@ class Library:
                 )
 
         except FileNotFoundError:
-            messagebox.showerror(
-                "Error",
-                "Users file was not found."
-            )
-
+            messagebox.showerror("Error", "Users file was not found.")
         except json.JSONDecodeError:
-            messagebox.showerror(
-                "Error",
-                "Users file contains invalid JSON."
-            )
+            messagebox.showerror("Error", "Users file contains invalid JSON.")
 
     def save_books(self):
         data = {}
@@ -98,12 +84,7 @@ class Library:
             }
 
         with open(BOOKS_FILE, "w", encoding="utf-8") as file:
-            json.dump(
-                data,
-                file,
-                indent=4,
-                ensure_ascii=False
-            )
+            json.dump(data, file, indent=4, ensure_ascii=False)
 
     def save_members(self):
         data = {}
@@ -118,12 +99,7 @@ class Library:
             }
 
         with open(USERS_FILE, "w", encoding="utf-8") as file:
-            json.dump(
-                data,
-                file,
-                indent=4,
-                ensure_ascii=False
-            )
+            json.dump(data, file, indent=4, ensure_ascii=False)
 
     def add_book(self, book):
         if book.id in self.books:
@@ -169,7 +145,7 @@ class Library:
         if member_id not in self.members:
             return False
 
-        if len(self.members[member_id].borrowed_books) > 0:
+        if self.members[member_id].borrowed_books:
             return False
 
         del self.members[member_id]
@@ -190,31 +166,21 @@ class Library:
 
     def search_book(self, value, search_type):
         results = []
-
         value = value.lower()
 
         for book in self.books.values():
-
-            if search_type == "ID":
-                if value in book.id.lower():
-                    results.append(book)
-
-            elif search_type == "Title":
-                if value in book.title.lower():
-                    results.append(book)
-
-            elif search_type == "Author":
-                if value in book.author.lower():
-                    results.append(book)
-
-            elif search_type == "Category":
-                if value in book.category.lower():
-                    results.append(book)
+            if search_type == "ID" and value in book.id.lower():
+                results.append(book)
+            elif search_type == "Title" and value in book.title.lower():
+                results.append(book)
+            elif search_type == "Author" and value in book.author.lower():
+                results.append(book)
+            elif search_type == "Category" and value in book.category.lower():
+                results.append(book)
 
         return results
 
     def borrow_book(self, member_id, book_id):
-
         if member_id not in self.members:
             return False, "Member not found."
 
@@ -236,7 +202,6 @@ class Library:
         return True, "Book borrowed successfully."
 
     def return_book(self, member_id, book_id):
-
         if member_id not in self.members:
             return False, "Member not found."
 
@@ -259,19 +224,15 @@ class Library:
 
 
 library = Library()
-
 library.load_books()
 library.load_members()
 
 
 window = tk.Tk()
-
 window.title("Library Management System")
-window.geometry("1000x650")
-
-window.configure(
-    bg="light cyan"
-)
+window.geometry("1000x700")
+window.minsize(900, 600)
+window.configure(bg="light cyan")
 
 
 main_bg = "light cyan"
@@ -281,7 +242,6 @@ entry_bg = "white"
 
 
 style = ttk.Style()
-
 style.theme_use("clam")
 
 style.configure(
@@ -292,20 +252,16 @@ style.configure(
 
 style.configure(
     "TNotebook.Tab",
-    background="light blue",
+    background=button_bg,
     foreground=text_color,
-    padding=[20, 10],
+    padding=[18, 8],
     font=("Arial", 10, "bold")
 )
 
 style.map(
     "TNotebook.Tab",
-    background=[
-        ("selected", "dark blue")
-    ],
-    foreground=[
-        ("selected", "white")
-    ]
+    background=[("selected", "dark blue")],
+    foreground=[("selected", "white")]
 )
 
 style.configure(
@@ -313,25 +269,21 @@ style.configure(
     background="white",
     foreground=text_color,
     fieldbackground="white",
-    rowheight=30,
+    rowheight=28,
     font=("Arial", 10)
 )
 
 style.configure(
     "Treeview.Heading",
-    background="light blue",
+    background=button_bg,
     foreground=text_color,
     font=("Arial", 10, "bold")
 )
 
 style.map(
     "Treeview",
-    background=[
-        ("selected", "light blue")
-    ],
-    foreground=[
-        ("selected", "dark blue")
-    ]
+    background=[("selected", button_bg)],
+    foreground=[("selected", text_color)]
 )
 
 style.configure(
@@ -347,210 +299,103 @@ title_label = tk.Label(
     text="Library Management System",
     bg=main_bg,
     fg=text_color,
-    font=("Arial", 22, "bold")
+    font=("Arial", 20, "bold")
 )
 
-title_label.pack(pady=15)
+title_label.pack(pady=8)
 
 
 notebook = ttk.Notebook(window)
-
 notebook.pack(
     fill="both",
     expand=True,
     padx=10,
-    pady=10
+    pady=5
 )
 
 
-books_tab = tk.Frame(
-    notebook,
-    bg=main_bg
-)
-
-members_tab = tk.Frame(
-    notebook,
-    bg=main_bg
-)
-
-borrow_tab = tk.Frame(
-    notebook,
-    bg=main_bg
-)
-
-search_tab = tk.Frame(
-    notebook,
-    bg=main_bg
-)
-
-statistics_tab = tk.Frame(
-    notebook,
-    bg=main_bg
-)
+books_tab = tk.Frame(notebook, bg=main_bg)
+members_tab = tk.Frame(notebook, bg=main_bg)
+borrow_tab = tk.Frame(notebook, bg=main_bg)
+search_tab = tk.Frame(notebook, bg=main_bg)
+statistics_tab = tk.Frame(notebook, bg=main_bg)
 
 
-notebook.add(
-    books_tab,
-    text="Books"
-)
-
-notebook.add(
-    members_tab,
-    text="Members"
-)
-
-notebook.add(
-    borrow_tab,
-    text="Borrow / Return"
-)
-
-notebook.add(
-    search_tab,
-    text="Search / Sort"
-)
-
-notebook.add(
-    statistics_tab,
-    text="Statistics"
-)
+notebook.add(books_tab, text="Books")
+notebook.add(members_tab, text="Members")
+notebook.add(borrow_tab, text="Borrow / Return")
+notebook.add(search_tab, text="Search / Sort")
+notebook.add(statistics_tab, text="Statistics")
 
 
-book_form = tk.Frame(
-    books_tab,
-    bg=main_bg
-)
-
-book_form.pack(pady=10)
+book_form = tk.Frame(books_tab, bg=main_bg)
+book_form.pack(pady=5)
 
 
-tk.Label(
-    book_form,
-    text="Book ID",
-    bg=main_bg,
-    fg=text_color,
-    font=("Arial", 10, "bold")
-).grid(row=0, column=0, padx=5, pady=5)
+book_fields = [
+    ("Book ID", 0),
+    ("Title", 1),
+    ("Author", 2),
+    ("Year", 3),
+    ("Category", 4)
+]
 
-book_id_entry = tk.Entry(
-    book_form,
-    bg=entry_bg,
-    fg=text_color
-)
+book_entries = []
 
-book_id_entry.grid(row=0, column=1, padx=5)
+for text, row in book_fields:
+    tk.Label(
+        book_form,
+        text=text,
+        bg=main_bg,
+        fg=text_color,
+        font=("Arial", 10, "bold")
+    ).grid(row=row, column=0, padx=5, pady=3)
 
+    entry = tk.Entry(
+        book_form,
+        bg=entry_bg,
+        fg=text_color,
+        width=30
+    )
 
-tk.Label(
-    book_form,
-    text="Title",
-    bg=main_bg,
-    fg=text_color,
-    font=("Arial", 10, "bold")
-).grid(row=1, column=0, padx=5, pady=5)
-
-book_title_entry = tk.Entry(
-    book_form,
-    bg=entry_bg,
-    fg=text_color
-)
-
-book_title_entry.grid(row=1, column=1, padx=5)
+    entry.grid(row=row, column=1, padx=5, pady=3)
+    book_entries.append(entry)
 
 
-tk.Label(
-    book_form,
-    text="Author",
-    bg=main_bg,
-    fg=text_color,
-    font=("Arial", 10, "bold")
-).grid(row=2, column=0, padx=5, pady=5)
-
-book_author_entry = tk.Entry(
-    book_form,
-    bg=entry_bg,
-    fg=text_color
-)
-
-book_author_entry.grid(row=2, column=1, padx=5)
-
-
-tk.Label(
-    book_form,
-    text="Year",
-    bg=main_bg,
-    fg=text_color,
-    font=("Arial", 10, "bold")
-).grid(row=3, column=0, padx=5, pady=5)
-
-book_year_entry = tk.Entry(
-    book_form,
-    bg=entry_bg,
-    fg=text_color
-)
-
-book_year_entry.grid(row=3, column=1, padx=5)
-
-
-tk.Label(
-    book_form,
-    text="Category",
-    bg=main_bg,
-    fg=text_color,
-    font=("Arial", 10, "bold")
-).grid(row=4, column=0, padx=5, pady=5)
-
-book_category_entry = tk.Entry(
-    book_form,
-    bg=entry_bg,
-    fg=text_color
-)
-
-book_category_entry.grid(row=4, column=1, padx=5)
+book_id_entry = book_entries[0]
+book_title_entry = book_entries[1]
+book_author_entry = book_entries[2]
+book_year_entry = book_entries[3]
+book_category_entry = book_entries[4]
 
 
 book_tree = ttk.Treeview(
     books_tab,
-    columns=(
-        "ID",
-        "Title",
-        "Author",
-        "Year",
-        "Category",
-        "Status"
-    ),
-    show="headings"
+    columns=("ID", "Title", "Author", "Year", "Category", "Status"),
+    show="headings",
+    height=8
 )
 
-book_tree.heading("ID", text="Book ID")
-book_tree.heading("Title", text="Title")
-book_tree.heading("Author", text="Author")
-book_tree.heading("Year", text="Year")
-book_tree.heading("Category", text="Category")
-book_tree.heading("Status", text="Status")
+for column in ("ID", "Title", "Author", "Year", "Category", "Status"):
+    book_tree.heading(column, text=column)
 
 book_tree.pack(
-    fill="both",
-    expand=True,
+    fill="x",
     padx=10,
-    pady=10
+    pady=5
 )
 
 
 def clear_book_entries():
-    book_id_entry.delete(0, tk.END)
-    book_title_entry.delete(0, tk.END)
-    book_author_entry.delete(0, tk.END)
-    book_year_entry.delete(0, tk.END)
-    book_category_entry.delete(0, tk.END)
+    for entry in book_entries:
+        entry.delete(0, tk.END)
 
 
 def refresh_books():
-
     for item in book_tree.get_children():
         book_tree.delete(item)
 
     for book in library.books.values():
-
         status = "Available" if book.availability else "Borrowed"
 
         book_tree.insert(
@@ -568,49 +413,35 @@ def refresh_books():
 
 
 def add_book():
-
     book_id = book_id_entry.get().strip()
     title = book_title_entry.get().strip()
     author = book_author_entry.get().strip()
     year = book_year_entry.get().strip()
     category = book_category_entry.get().strip()
 
-    if not book_id or not title or not author or not year or not category:
-
+    if not all([book_id, title, author, year, category]):
         messagebox.showwarning(
             "Warning",
             "Please fill in all fields."
         )
-
         return
 
     try:
         year = int(year)
-
     except ValueError:
-
         messagebox.showerror(
             "Error",
             "Year must be a number."
         )
-
         return
 
-    book = Book(
-        book_id,
-        title,
-        author,
-        year,
-        category
-    )
-
-    if not library.add_book(book):
-
+    if not library.add_book(
+        Book(book_id, title, author, year, category)
+    ):
         messagebox.showerror(
             "Error",
             "This Book ID already exists."
         )
-
         return
 
     messagebox.showinfo(
@@ -623,32 +454,25 @@ def add_book():
 
 
 def delete_book():
-
     selected = book_tree.selection()
 
     if not selected:
-
         messagebox.showwarning(
             "Warning",
             "Please select a book to delete."
         )
-
         return
 
-    values = book_tree.item(
+    book_id = book_tree.item(
         selected[0],
         "values"
-    )
-
-    book_id = values[0]
+    )[0]
 
     if not library.delete_book(book_id):
-
         messagebox.showerror(
             "Error",
             "Book could not be deleted. It may be borrowed."
         )
-
         return
 
     messagebox.showinfo(
@@ -660,7 +484,6 @@ def delete_book():
 
 
 def select_book(event):
-
     selected = book_tree.selection()
 
     if not selected:
@@ -673,40 +496,31 @@ def select_book(event):
 
     clear_book_entries()
 
-    book_id_entry.insert(0, values[0])
-    book_title_entry.insert(0, values[1])
-    book_author_entry.insert(0, values[2])
-    book_year_entry.insert(0, values[3])
-    book_category_entry.insert(0, values[4])
+    for entry, value in zip(book_entries, values[:5]):
+        entry.insert(0, value)
 
 
 def edit_book():
-
     book_id = book_id_entry.get().strip()
     title = book_title_entry.get().strip()
     author = book_author_entry.get().strip()
     year = book_year_entry.get().strip()
     category = book_category_entry.get().strip()
 
-    if not book_id or not title or not author or not year or not category:
-
+    if not all([book_id, title, author, year, category]):
         messagebox.showwarning(
             "Warning",
             "Please fill in all fields."
         )
-
         return
 
     try:
         year = int(year)
-
     except ValueError:
-
         messagebox.showerror(
             "Error",
             "Year must be a number."
         )
-
         return
 
     if not library.edit_book(
@@ -716,12 +530,10 @@ def edit_book():
         year,
         category
     ):
-
         messagebox.showerror(
             "Error",
             "Book not found."
         )
-
         return
 
     messagebox.showinfo(
@@ -738,56 +550,29 @@ book_tree.bind(
 )
 
 
-button_frame = tk.Frame(
+book_buttons = tk.Frame(
     books_tab,
     bg=main_bg
 )
 
-button_frame.pack(pady=5)
+book_buttons.pack(pady=5)
 
 
-tk.Button(
-    button_frame,
-    text="Add Book",
-    width=15,
-    command=add_book,
-    bg=button_bg,
-    fg=text_color,
-    font=("Arial", 10, "bold")
-).grid(row=0, column=0, padx=5)
-
-
-tk.Button(
-    button_frame,
-    text="Edit Book",
-    width=15,
-    command=edit_book,
-    bg=button_bg,
-    fg=text_color,
-    font=("Arial", 10, "bold")
-).grid(row=0, column=1, padx=5)
-
-
-tk.Button(
-    button_frame,
-    text="Delete Book",
-    width=15,
-    command=delete_book,
-    bg=button_bg,
-    fg=text_color,
-    font=("Arial", 10, "bold")
-).grid(row=0, column=2, padx=5)
-
-
-tk.Button(
-    button_frame,
-    text="Clear",
-    width=15,
-    command=clear_book_entries,
-    bg=button_bg,
-    fg=text_color,
-    font=("Arial", 10, "bold")
-).grid(row=0, column=3, padx=5)
+for text, command in [
+    ("Add Book", add_book),
+    ("Edit Book", edit_book),
+    ("Delete Book", delete_book),
+    ("Clear", clear_book_entries)
+]:
+    tk.Button(
+        book_buttons,
+        text=text,
+        width=14,
+        command=command,
+        bg=button_bg,
+        fg=text_color,
+        font=("Arial", 10, "bold")
+    ).pack(side="left", padx=4)
 
 
 member_form = tk.Frame(
@@ -795,121 +580,72 @@ member_form = tk.Frame(
     bg=main_bg
 )
 
-member_form.pack(pady=10)
+member_form.pack(pady=5)
 
 
-tk.Label(
-    member_form,
-    text="Member ID",
-    bg=main_bg,
-    fg=text_color,
-    font=("Arial", 10, "bold")
-).grid(row=0, column=0, padx=5, pady=5)
+member_fields = [
+    ("Member ID", 0),
+    ("Name", 1),
+    ("Phone", 2),
+    ("Email", 3)
+]
 
-member_id_entry = tk.Entry(
-    member_form,
-    bg=entry_bg,
-    fg=text_color
-)
+member_entries = []
 
-member_id_entry.grid(row=0, column=1)
+for text, row in member_fields:
+    tk.Label(
+        member_form,
+        text=text,
+        bg=main_bg,
+        fg=text_color,
+        font=("Arial", 10, "bold")
+    ).grid(row=row, column=0, padx=5, pady=3)
 
+    entry = tk.Entry(
+        member_form,
+        bg=entry_bg,
+        fg=text_color,
+        width=30
+    )
 
-tk.Label(
-    member_form,
-    text="Name",
-    bg=main_bg,
-    fg=text_color,
-    font=("Arial", 10, "bold")
-).grid(row=1, column=0, padx=5, pady=5)
-
-member_name_entry = tk.Entry(
-    member_form,
-    bg=entry_bg,
-    fg=text_color
-)
-
-member_name_entry.grid(row=1, column=1)
+    entry.grid(row=row, column=1, padx=5, pady=3)
+    member_entries.append(entry)
 
 
-tk.Label(
-    member_form,
-    text="Phone",
-    bg=main_bg,
-    fg=text_color,
-    font=("Arial", 10, "bold")
-).grid(row=2, column=0, padx=5, pady=5)
-
-member_phone_entry = tk.Entry(
-    member_form,
-    bg=entry_bg,
-    fg=text_color
-)
-
-member_phone_entry.grid(row=2, column=1)
-
-
-tk.Label(
-    member_form,
-    text="Email",
-    bg=main_bg,
-    fg=text_color,
-    font=("Arial", 10, "bold")
-).grid(row=3, column=0, padx=5, pady=5)
-
-member_email_entry = tk.Entry(
-    member_form,
-    bg=entry_bg,
-    fg=text_color
-)
-
-member_email_entry.grid(row=3, column=1)
+member_id_entry = member_entries[0]
+member_name_entry = member_entries[1]
+member_phone_entry = member_entries[2]
+member_email_entry = member_entries[3]
 
 
 member_tree = ttk.Treeview(
     members_tab,
-    columns=(
-        "ID",
-        "Name",
-        "Phone",
-        "Email",
-        "Borrowed"
-    ),
-    show="headings"
+    columns=("ID", "Name", "Phone", "Email", "Borrowed"),
+    show="headings",
+    height=8
 )
 
-member_tree.heading("ID", text="Member ID")
-member_tree.heading("Name", text="Name")
-member_tree.heading("Phone", text="Phone")
-member_tree.heading("Email", text="Email")
-member_tree.heading("Borrowed", text="Borrowed Books")
+for column in ("ID", "Name", "Phone", "Email", "Borrowed"):
+    member_tree.heading(column, text=column)
 
 member_tree.pack(
-    fill="both",
-    expand=True,
+    fill="x",
     padx=10,
-    pady=10
+    pady=5
 )
 
 
 def clear_member_entries():
-
-    member_id_entry.delete(0, tk.END)
-    member_name_entry.delete(0, tk.END)
-    member_phone_entry.delete(0, tk.END)
-    member_email_entry.delete(0, tk.END)
+    for entry in member_entries:
+        entry.delete(0, tk.END)
 
 
 def refresh_members():
-
     for item in member_tree.get_children():
         member_tree.delete(item)
 
     for member in library.members.values():
-
-        borrowed = ", ".join(
-            member.borrowed_books
-        )
+        borrowed = ", ".join(member.borrowed_books)
 
         member_tree.insert(
             "",
@@ -925,35 +661,25 @@ def refresh_members():
 
 
 def add_member():
-
     member_id = member_id_entry.get().strip()
     name = member_name_entry.get().strip()
     phone = member_phone_entry.get().strip()
     email = member_email_entry.get().strip()
 
-    if not member_id or not name or not phone or not email:
-
+    if not all([member_id, name, phone, email]):
         messagebox.showwarning(
             "Warning",
             "Please fill in all fields."
         )
-
         return
 
-    member = Member(
-        member_id,
-        name,
-        phone,
-        email
-    )
-
-    if not library.add_member(member):
-
+    if not library.add_member(
+        Member(member_id, name, phone, email)
+    ):
         messagebox.showerror(
             "Error",
             "This Member ID already exists."
         )
-
         return
 
     messagebox.showinfo(
@@ -966,32 +692,25 @@ def add_member():
 
 
 def delete_member():
-
     selected = member_tree.selection()
 
     if not selected:
-
         messagebox.showwarning(
             "Warning",
             "Please select a member to delete."
         )
-
         return
 
-    values = member_tree.item(
+    member_id = member_tree.item(
         selected[0],
         "values"
-    )
-
-    member_id = values[0]
+    )[0]
 
     if not library.delete_member(member_id):
-
         messagebox.showerror(
             "Error",
             "Member could not be deleted. The member may have borrowed a book."
         )
-
         return
 
     messagebox.showinfo(
@@ -1003,7 +722,6 @@ def delete_member():
 
 
 def select_member(event):
-
     selected = member_tree.selection()
 
     if not selected:
@@ -1016,26 +734,21 @@ def select_member(event):
 
     clear_member_entries()
 
-    member_id_entry.insert(0, values[0])
-    member_name_entry.insert(0, values[1])
-    member_phone_entry.insert(0, values[2])
-    member_email_entry.insert(0, values[3])
+    for entry, value in zip(member_entries, values[:4]):
+        entry.insert(0, value)
 
 
 def edit_member():
-
     member_id = member_id_entry.get().strip()
     name = member_name_entry.get().strip()
     phone = member_phone_entry.get().strip()
     email = member_email_entry.get().strip()
 
-    if not member_id or not name or not phone or not email:
-
+    if not all([member_id, name, phone, email]):
         messagebox.showwarning(
             "Warning",
             "Please fill in all fields."
         )
-
         return
 
     if not library.edit_member(
@@ -1044,12 +757,10 @@ def edit_member():
         phone,
         email
     ):
-
         messagebox.showerror(
             "Error",
             "Member not found."
         )
-
         return
 
     messagebox.showinfo(
@@ -1074,48 +785,21 @@ member_buttons = tk.Frame(
 member_buttons.pack(pady=5)
 
 
-tk.Button(
-    member_buttons,
-    text="Add Member",
-    width=15,
-    command=add_member,
-    bg=button_bg,
-    fg=text_color,
-    font=("Arial", 10, "bold")
-).grid(row=0, column=0, padx=5)
-
-
-tk.Button(
-    member_buttons,
-    text="Edit Member",
-    width=15,
-    command=edit_member,
-    bg=button_bg,
-    fg=text_color,
-    font=("Arial", 10, "bold")
-).grid(row=0, column=1, padx=5)
-
-
-tk.Button(
-    member_buttons,
-    text="Delete Member",
-    width=15,
-    command=delete_member,
-    bg=button_bg,
-    fg=text_color,
-    font=("Arial", 10, "bold")
-).grid(row=0, column=2, padx=5)
-
-
-tk.Button(
-    member_buttons,
-    text="Clear",
-    width=15,
-    command=clear_member_entries,
-    bg=button_bg,
-    fg=text_color,
-    font=("Arial", 10, "bold")
-).grid(row=0, column=3, padx=5)
+for text, command in [
+    ("Add Member", add_member),
+    ("Edit Member", edit_member),
+    ("Delete Member", delete_member),
+    ("Clear", clear_member_entries)
+]:
+    tk.Button(
+        member_buttons,
+        text=text,
+        width=14,
+        command=command,
+        bg=button_bg,
+        fg=text_color,
+        font=("Arial", 10, "bold")
+    ).pack(side="left", padx=4)
 
 
 borrow_frame = tk.Frame(
@@ -1138,7 +822,8 @@ tk.Label(
 member_borrow_entry = tk.Entry(
     borrow_frame,
     bg=entry_bg,
-    fg=text_color
+    fg=text_color,
+    width=25
 )
 
 member_borrow_entry.grid(row=0, column=1)
@@ -1156,14 +841,14 @@ tk.Label(
 book_borrow_entry = tk.Entry(
     borrow_frame,
     bg=entry_bg,
-    fg=text_color
+    fg=text_color,
+    width=25
 )
 
 book_borrow_entry.grid(row=1, column=1)
 
 
 def borrow_book():
-
     member_id = member_borrow_entry.get().strip()
     book_id = book_borrow_entry.get().strip()
 
@@ -1173,25 +858,16 @@ def borrow_book():
     )
 
     if success:
-
-        messagebox.showinfo(
-            "Success",
-            message
-        )
-
+        messagebox.showinfo("Success", message)
     else:
-
-        messagebox.showerror(
-            "Error",
-            message
-        )
+        messagebox.showerror("Error", message)
 
     refresh_books()
     refresh_members()
+    update_statistics()
 
 
 def return_book():
-
     member_id = member_borrow_entry.get().strip()
     book_id = book_borrow_entry.get().strip()
 
@@ -1201,27 +877,19 @@ def return_book():
     )
 
     if success:
-
-        messagebox.showinfo(
-            "Success",
-            message
-        )
-
+        messagebox.showinfo("Success", message)
     else:
-
-        messagebox.showerror(
-            "Error",
-            message
-        )
+        messagebox.showerror("Error", message)
 
     refresh_books()
     refresh_members()
+    update_statistics()
 
 
 tk.Button(
     borrow_frame,
     text="Borrow Book",
-    width=20,
+    width=18,
     command=borrow_book,
     bg=button_bg,
     fg=text_color,
@@ -1232,7 +900,7 @@ tk.Button(
 tk.Button(
     borrow_frame,
     text="Return Book",
-    width=20,
+    width=18,
     command=return_book,
     bg=button_bg,
     fg=text_color,
@@ -1245,7 +913,7 @@ search_frame = tk.Frame(
     bg=main_bg
 )
 
-search_frame.pack(pady=15)
+search_frame.pack(pady=10)
 
 
 tk.Label(
@@ -1259,7 +927,7 @@ tk.Label(
 
 search_entry = tk.Entry(
     search_frame,
-    width=30,
+    width=25,
     bg=entry_bg,
     fg=text_color
 )
@@ -1269,74 +937,43 @@ search_entry.grid(row=0, column=1, padx=5)
 
 search_type = ttk.Combobox(
     search_frame,
-    values=[
-        "ID",
-        "Title",
-        "Author",
-        "Category"
-    ],
-    state="readonly"
+    values=["ID", "Title", "Author", "Category"],
+    state="readonly",
+    width=12
 )
 
 search_type.set("Title")
-
-search_type.grid(
-    row=0,
-    column=2,
-    padx=5
-)
+search_type.grid(row=0, column=2, padx=5)
 
 
 search_tree = ttk.Treeview(
     search_tab,
-    columns=(
-        "ID",
-        "Title",
-        "Author",
-        "Year",
-        "Category",
-        "Status"
-    ),
-    show="headings"
+    columns=("ID", "Title", "Author", "Year", "Category", "Status"),
+    show="headings",
+    height=10
 )
 
-for column in (
-    "ID",
-    "Title",
-    "Author",
-    "Year",
-    "Category",
-    "Status"
-):
-
-    search_tree.heading(
-        column,
-        text=column
-    )
+for column in ("ID", "Title", "Author", "Year", "Category", "Status"):
+    search_tree.heading(column, text=column)
 
 search_tree.pack(
-    fill="both",
-    expand=True,
+    fill="x",
     padx=10,
-    pady=10
+    pady=5
 )
 
 
 def search_books():
-
     for item in search_tree.get_children():
         search_tree.delete(item)
 
     value = search_entry.get().strip()
     search_option = search_type.get()
 
-    results = library.search_book(
+    for book in library.search_book(
         value,
         search_option
-    )
-
-    for book in results:
-
+    ):
         status = "Available" if book.availability else "Borrowed"
 
         search_tree.insert(
@@ -1360,11 +997,7 @@ tk.Button(
     bg=button_bg,
     fg=text_color,
     font=("Arial", 10, "bold")
-).grid(
-    row=0,
-    column=3,
-    padx=5
-)
+).grid(row=0, column=3, padx=5)
 
 
 sort_frame = tk.Frame(
@@ -1372,7 +1005,7 @@ sort_frame = tk.Frame(
     bg=main_bg
 )
 
-sort_frame.pack(pady=10)
+sort_frame.pack(pady=5)
 
 
 sort_type = ttk.Combobox(
@@ -1384,61 +1017,40 @@ sort_type = ttk.Combobox(
         "Year descending",
         "Category A-Z"
     ],
-    state="readonly"
+    state="readonly",
+    width=18
 )
 
 sort_type.set("Title A-Z")
-
-sort_type.pack(
-    side="left",
-    padx=5
-)
+sort_type.pack(side="left", padx=5)
 
 
 def sort_books():
-
     for item in search_tree.get_children():
         search_tree.delete(item)
 
-    books = list(
-        library.books.values()
-    )
-
+    books = list(library.books.values())
     selected_sort = sort_type.get()
 
     if selected_sort == "Title A-Z":
-
-        books.sort(
-            key=lambda book: book.title.lower()
-        )
+        books.sort(key=lambda book: book.title.lower())
 
     elif selected_sort == "Author A-Z":
-
-        books.sort(
-            key=lambda book: book.author.lower()
-        )
+        books.sort(key=lambda book: book.author.lower())
 
     elif selected_sort == "Year ascending":
-
-        books.sort(
-            key=lambda book: book.year
-        )
+        books.sort(key=lambda book: book.year)
 
     elif selected_sort == "Year descending":
-
         books.sort(
             key=lambda book: book.year,
             reverse=True
         )
 
     elif selected_sort == "Category A-Z":
-
-        books.sort(
-            key=lambda book: book.category.lower()
-        )
+        books.sort(key=lambda book: book.category.lower())
 
     for book in books:
-
         status = "Available" if book.availability else "Borrowed"
 
         search_tree.insert(
@@ -1462,67 +1074,43 @@ tk.Button(
     bg=button_bg,
     fg=text_color,
     font=("Arial", 10, "bold")
-).pack(
-    side="left",
-    padx=5
-)
+).pack(side="left", padx=5)
 
 
 statistics_label = tk.Label(
     statistics_tab,
     bg=main_bg,
     fg=text_color,
-    font=("Arial", 16, "bold"),
+    font=("Arial", 15, "bold"),
     justify="left"
 )
 
-statistics_label.pack(
-    pady=50
-)
+statistics_label.pack(pady=40)
 
 
 def update_statistics():
+    total_books = len(library.books)
 
-    total_books = len(
-        library.books
+    available_books = sum(
+        1 for book in library.books.values()
+        if book.availability
     )
 
-    available_books = 0
-
-    for book in library.books.values():
-
-        if book.availability:
-            available_books += 1
-
-    borrowed_books = (
-        total_books - available_books
-    )
-
-    total_members = len(
-        library.members
-    )
+    borrowed_books = total_books - available_books
+    total_members = len(library.members)
 
     categories = {}
 
     for book in library.books.values():
-
-        category = book.category
-
-        if category not in categories:
-            categories[category] = 0
-
-        categories[category] += 1
-
-    if categories:
-
-        most_common_category = max(
-            categories,
-            key=categories.get
+        categories[book.category] = (
+            categories.get(book.category, 0) + 1
         )
 
-    else:
-
-        most_common_category = "None"
+    most_common_category = (
+        max(categories, key=categories.get)
+        if categories
+        else "None"
+    )
 
     statistics_label.config(
         text=
@@ -1542,9 +1130,24 @@ tk.Button(
     bg=button_bg,
     fg=text_color,
     font=("Arial", 10, "bold")
-).pack(
-    pady=10
+).pack(pady=5)
+
+
+def exit_program():
+    window.destroy()
+
+
+exit_button = tk.Button(
+    window,
+    text="Exit",
+    command=exit_program,
+    width=15,
+    bg="dark blue",
+    fg="white",
+    font=("Arial", 10, "bold")
 )
+
+exit_button.pack(pady=6)
 
 
 refresh_books()
